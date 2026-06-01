@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy & Terms – Exortis Tech</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root { --navy:#0a1628;--navy-mid:#112040;--navy-light:#1a3060;--gold:#c9a84c;--gold-light:#e8c97e;--white:#ffffff;--offwhite:#f7f8fc;--gray:#8a9ab5;--gray-light:#e2e8f0;--text:#1e293b;--text-light:#64748b; }
+  * { margin:0;padding:0;box-sizing:border-box; }
+  body { font-family:'Inter',sans-serif;background:var(--white);color:var(--text);overflow-x:hidden; }
+
+  nav { position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(10,22,40,0.97);backdrop-filter:blur(12px);border-bottom:1px solid rgba(201,168,76,0.2);padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:72px; }
+  .nav-brand { display:flex;align-items:center;gap:12px;text-decoration:none; }
+  .nav-logo-icon { width:40px;height:40px;background:linear-gradient(135deg,var(--gold),var(--gold-light));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;color:var(--navy); }
+  .nav-brand-name { font-size:20px;font-weight:800;color:var(--white); }
+  .nav-brand-name span { color:var(--gold); }
+  .nav-links { display:flex;align-items:center;gap:8px;list-style:none; }
+  .nav-links a { color:rgba(255,255,255,0.75);text-decoration:none;font-size:14px;font-weight:500;padding:8px 14px;border-radius:6px;transition:all 0.2s; }
+  .nav-links a:hover { color:var(--white);background:rgba(201,168,76,0.15); }
+  .nav-cta { background:linear-gradient(135deg,var(--gold),var(--gold-light)) !important;color:var(--navy) !important;font-weight:700 !important;padding:10px 20px !important;border-radius:8px !important; }
+
+  .page-hero { background:var(--navy);padding:160px 5% 80px;position:relative;overflow:hidden; }
+  .page-hero-bg { position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,0.04) 1px,transparent 1px);background-size:60px 60px; }
+  .page-hero-content { position:relative;z-index:2;max-width:760px; }
+  .page-tag { display:inline-block;font-size:12px;font-weight:700;color:var(--gold);letter-spacing:3px;text-transform:uppercase;margin-bottom:16px; }
+  .page-title { font-size:clamp(36px,5vw,60px);font-weight:900;letter-spacing:-2px;color:var(--white);line-height:1;margin-bottom:16px; }
+  .page-title span { color:var(--gold); }
+  .page-subtitle { font-size:16px;color:rgba(255,255,255,0.5); }
+
+  .legal-layout { display:grid;grid-template-columns:240px 1fr;gap:60px;max-width:1100px;margin:0 auto;padding:80px 5%;align-items:start; }
+  .legal-sidebar { position:sticky;top:100px; }
+  .legal-sidebar-title { font-size:12px;font-weight:700;color:var(--navy);letter-spacing:2px;text-transform:uppercase;margin-bottom:14px; }
+  .legal-nav { list-style:none; }
+  .legal-nav li { margin-bottom:4px; }
+  .legal-nav a { display:block;padding:7px 12px;border-radius:7px;font-size:13px;font-weight:500;color:var(--text-light);text-decoration:none;transition:all 0.2s;border-left:2px solid transparent; }
+  .legal-nav a:hover { color:var(--navy);background:rgba(201,168,76,0.08);border-left-color:var(--gold); }
+
+  .legal-body {}
+  .legal-section { margin-bottom:64px;padding-bottom:64px;border-bottom:1px solid var(--gray-light); }
+  .legal-section:last-child { border-bottom:none;margin-bottom:0;padding-bottom:0; }
+  .legal-section-title { font-size:clamp(22px,2.5vw,32px);font-weight:800;color:var(--navy);letter-spacing:-0.8px;margin-bottom:8px; }
+  .legal-effective { font-size:13px;color:var(--text-light);margin-bottom:28px;padding:10px 14px;background:var(--offwhite);border-radius:8px;display:inline-block; }
+  .legal-h3 { font-size:17px;font-weight:700;color:var(--navy);margin:28px 0 10px; }
+  .legal-p { font-size:15px;color:var(--text-light);line-height:1.8;margin-bottom:16px; }
+  .legal-p:last-child { margin-bottom:0; }
+  .legal-ul { list-style:none;margin:0 0 16px; }
+  .legal-ul li { display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--text-light);line-height:1.7;padding:6px 0; }
+  .legal-ul li::before { content:'—';color:var(--gold);flex-shrink:0;font-weight:700; }
+
+  footer { background:var(--navy);padding:80px 5% 40px;border-top:1px solid rgba(201,168,76,0.12); }
+  .footer-grid { display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;margin-bottom:60px; }
+  .footer-brand-name { font-size:28px;font-weight:900;color:var(--white);letter-spacing:-1px;margin-bottom:14px; }
+  .footer-brand-name span { color:var(--gold); }
+  .footer-tagline { font-size:14px;color:var(--gray);line-height:1.65;margin-bottom:24px; }
+  .footer-contact-item { display:flex;gap:10px;align-items:center;margin-bottom:10px;color:rgba(255,255,255,0.6);font-size:14px; }
+  .footer-contact-item span:first-child { color:var(--gold); }
+  .footer-col-title { font-size:13px;font-weight:700;color:var(--white);letter-spacing:2px;text-transform:uppercase;margin-bottom:20px; }
+  .footer-links { list-style:none; }
+  .footer-links li { margin-bottom:10px; }
+  .footer-links a { color:var(--gray);text-decoration:none;font-size:14px;transition:color 0.2s; }
+  .footer-links a:hover { color:var(--gold-light); }
+  .footer-bottom { border-top:1px solid rgba(255,255,255,0.07);padding-top:32px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px; }
+  .footer-copy { font-size:13px;color:rgba(255,255,255,0.35); }
+  .footer-disclaimer-text { font-size:12px;color:rgba(255,255,255,0.2);max-width:600px;text-align:right;line-height:1.5; }
+
+  @media (max-width:768px) { .legal-layout { grid-template-columns:1fr; } .legal-sidebar { display:none; } .footer-grid { grid-template-columns:1fr 1fr;gap:40px; } .nav-links { display:none; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-brand">
+    <div class="nav-logo-icon">ET</div>
+    <span class="nav-brand-name">Exortis<span>Tech</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="faq.html">FAQ</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="contact.html" class="nav-cta">Get Support</a></li>
+  </ul>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-content">
+    <span class="page-tag">Legal</span>
+    <h1 class="page-title">Privacy, Terms <span>&</span> Disclaimer</h1>
+    <p class="page-subtitle">Please read these policies carefully before using our services.</p>
+  </div>
+</section>
+
+<div class="legal-layout">
+  <div class="legal-sidebar">
+    <div class="legal-sidebar-title">On This Page</div>
+    <ul class="legal-nav">
+      <li><a href="#privacy">Privacy Policy</a></li>
+      <li><a href="#terms">Terms & Conditions</a></li>
+      <li><a href="#disclaimer">Disclaimer</a></li>
+    </ul>
+  </div>
+  <div class="legal-body">
+
+    <!-- PRIVACY POLICY -->
+    <div class="legal-section" id="privacy">
+      <h2 class="legal-section-title">Privacy Policy</h2>
+      <div class="legal-effective">Effective Date: January 1, 2025</div>
+
+      <h3 class="legal-h3">1. Introduction</h3>
+      <p class="legal-p">Exortis Tech ("we," "our," or "us") is committed to protecting your personal information. This Privacy Policy explains how we collect, use, and safeguard information when you visit our website or use our services.</p>
+
+      <h3 class="legal-h3">2. Information We Collect</h3>
+      <p class="legal-p">We may collect the following types of information:</p>
+      <ul class="legal-ul">
+        <li>Contact information such as name, email address, and phone number when you submit our contact form or reach out to us directly</li>
+        <li>Service-related information you provide when describing your technical issue or requesting support</li>
+        <li>Usage data such as IP address, browser type, and pages visited, collected automatically through standard web analytics</li>
+      </ul>
+
+      <h3 class="legal-h3">3. How We Use Your Information</h3>
+      <p class="legal-p">We use the information we collect solely to:</p>
+      <ul class="legal-ul">
+        <li>Respond to your inquiries and provide the technical support services you have requested</li>
+        <li>Communicate with you regarding your service request or follow-up questions</li>
+        <li>Improve our website and service quality based on general usage patterns</li>
+      </ul>
+
+      <h3 class="legal-h3">4. Information Sharing</h3>
+      <p class="legal-p">We do not sell, rent, or share your personal information with third parties for marketing purposes. We will only disclose your information when required by law or to protect the rights and safety of our business and customers.</p>
+
+      <h3 class="legal-h3">5. Data Security</h3>
+      <p class="legal-p">We implement reasonable security measures to protect the information we collect. However, no method of transmission over the internet or electronic storage is 100% secure, and we cannot guarantee absolute security.</p>
+
+      <h3 class="legal-h3">6. Your Rights</h3>
+      <p class="legal-p">You may request access to, correction of, or deletion of your personal information at any time by contacting us at support@exortistech.com.</p>
+
+      <h3 class="legal-h3">7. Changes to This Policy</h3>
+      <p class="legal-p">We may update this Privacy Policy periodically. Continued use of our website or services following any updates constitutes your acceptance of the revised policy.</p>
+    </div>
+
+    <!-- TERMS & CONDITIONS -->
+    <div class="legal-section" id="terms">
+      <h2 class="legal-section-title">Terms & Conditions</h2>
+      <div class="legal-effective">Effective Date: January 1, 2025</div>
+
+      <h3 class="legal-h3">1. Acceptance of Terms</h3>
+      <p class="legal-p">By accessing or using the Exortis Tech website or services, you agree to be bound by these Terms and Conditions. If you do not agree to these terms, please do not use our services.</p>
+
+      <h3 class="legal-h3">2. Nature of Services</h3>
+      <p class="legal-p">Exortis Tech provides technical guidance and support services. Our specialists offer instruction, walkthroughs, and educational assistance to help you resolve technology-related challenges. We do not directly access, control, or modify your devices, accounts, or data unless explicitly authorized by you during a remote support session.</p>
+
+      <h3 class="legal-h3">3. Independent Service Provider</h3>
+      <p class="legal-p">Exortis Tech operates as an independent service provider. We are not affiliated with, endorsed by, or sponsored by any third-party technology companies, email providers, software manufacturers, or financial institutions. Any reference to third-party brands, products, or services is for descriptive purposes only.</p>
+
+      <h3 class="legal-h3">4. No Guarantee of Results</h3>
+      <p class="legal-p">While we make every reasonable effort to help resolve your technical issues, we cannot guarantee specific outcomes. Technology environments vary, and some issues may be beyond our ability to resolve remotely.</p>
+
+      <h3 class="legal-h3">5. User Responsibilities</h3>
+      <ul class="legal-ul">
+        <li>You are responsible for maintaining backups of your data before requesting support</li>
+        <li>You agree to provide accurate information about your technical issue</li>
+        <li>You agree not to use our services for any unlawful purpose</li>
+        <li>You retain full responsibility for your own accounts, passwords, and personal data</li>
+      </ul>
+
+      <h3 class="legal-h3">6. Limitation of Liability</h3>
+      <p class="legal-p">To the maximum extent permitted by applicable law, Exortis Tech shall not be liable for any indirect, incidental, special, or consequential damages arising from your use of our services. Our total liability in connection with any service shall not exceed the amount paid by you for that specific service.</p>
+
+      <h3 class="legal-h3">7. Intellectual Property</h3>
+      <p class="legal-p">All content on the Exortis Tech website, including text, logos, and design, is the property of Exortis Tech and may not be reproduced without express written permission.</p>
+
+      <h3 class="legal-h3">8. Governing Law</h3>
+      <p class="legal-p">These Terms and Conditions shall be governed by and construed in accordance with applicable law. Any disputes shall be resolved through good-faith negotiation before pursuing other remedies.</p>
+
+      <h3 class="legal-h3">9. Modifications</h3>
+      <p class="legal-p">We reserve the right to update these Terms and Conditions at any time. Continued use of our services following any updates constitutes your acceptance of the revised terms.</p>
+    </div>
+
+    <!-- DISCLAIMER -->
+    <div class="legal-section" id="disclaimer">
+      <h2 class="legal-section-title">Disclaimer</h2>
+
+      <h3 class="legal-h3">Independent Service Provider</h3>
+      <p class="legal-p">Exortis Tech provides technical support and guidance services as an independent company. We are not affiliated with, endorsed by, or sponsored by any third-party brands, software companies, email providers, financial institutions, or technology manufacturers mentioned in the context of our services.</p>
+
+      <h3 class="legal-h3">Trademark Notice</h3>
+      <p class="legal-p">All trademarks, service marks, and trade names referenced in our content, including but not limited to Gmail, Microsoft Outlook, Yahoo Mail, Windows, and Apple, are the property of their respective owners. References to these brands are made solely for descriptive and informational purposes.</p>
+
+      <h3 class="legal-h3">No Warranty</h3>
+      <p class="legal-p">The information and services provided by Exortis Tech are offered on an "as is" basis without any warranties, express or implied. We do not warrant that our services will be uninterrupted, error-free, or result in a specific outcome.</p>
+
+      <h3 class="legal-h3">Third-Party Services</h3>
+      <p class="legal-p">Our website may reference or link to third-party websites and services. Exortis Tech has no control over the content or availability of third-party sites and accepts no responsibility for them.</p>
+
+      <h3 class="legal-h3">Contact</h3>
+      <p class="legal-p">If you have any questions regarding this disclaimer or our policies, please contact us at <strong>support@exortistech.com</strong>.</p>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name">Exortis<span>Tech</span></div>
+      <p class="footer-tagline">Professional technical support services for individuals and businesses.</p>
+      <div class="footer-contact-item"><span>✉</span><span>support@exortistech.com</span></div>
+      <div class="footer-contact-item"><span>🕐</span><span>Mon – Sun, 8:00 AM – 8:00 PM</span></div>
+    </div>
+    <div>
+      <div class="footer-col-title">Company</div>
+      <ul class="footer-links">
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Our Services</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Services</div>
+      <ul class="footer-links">
+        <li><a href="services.html#email">Email Support</a></li>
+        <li><a href="services.html#password">Password Assistance</a></li>
+        <li><a href="services.html#computer">Computer Support</a></li>
+        <li><a href="services.html#senior">Senior Tech Help</a></li>
+        <li><a href="services.html#network">Network Support</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Legal</div>
+      <ul class="footer-links">
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="terms.html">Terms & Conditions</a></li>
+        <li><a href="terms.html#disclaimer">Disclaimer</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 Exortis Tech. All rights reserved.</div>
+    <div class="footer-disclaimer-text">Exortis Tech is an independent service provider not affiliated with any third-party brands. All trademarks belong to their respective owners.</div>
+  </div>
+</footer>
+
+</body>
+</html>

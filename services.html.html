@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Services – Exortis Tech</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root { --navy:#0a1628;--navy-mid:#112040;--navy-light:#1a3060;--gold:#c9a84c;--gold-light:#e8c97e;--white:#ffffff;--offwhite:#f7f8fc;--gray:#8a9ab5;--gray-light:#e2e8f0;--text:#1e293b;--text-light:#64748b; }
+  * { margin:0;padding:0;box-sizing:border-box; }
+  body { font-family:'Inter',sans-serif;background:var(--white);color:var(--text);overflow-x:hidden; }
+
+  nav { position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(10,22,40,0.97);backdrop-filter:blur(12px);border-bottom:1px solid rgba(201,168,76,0.2);padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:72px; }
+  .nav-brand { display:flex;align-items:center;gap:12px;text-decoration:none; }
+  .nav-logo-icon { width:40px;height:40px;background:linear-gradient(135deg,var(--gold),var(--gold-light));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;color:var(--navy); }
+  .nav-brand-name { font-size:20px;font-weight:800;color:var(--white); }
+  .nav-brand-name span { color:var(--gold); }
+  .nav-links { display:flex;align-items:center;gap:8px;list-style:none; }
+  .nav-links a { color:rgba(255,255,255,0.75);text-decoration:none;font-size:14px;font-weight:500;padding:8px 14px;border-radius:6px;transition:all 0.2s; }
+  .nav-links a:hover,.nav-links a.active { color:var(--white);background:rgba(201,168,76,0.15); }
+  .nav-cta { background:linear-gradient(135deg,var(--gold),var(--gold-light)) !important;color:var(--navy) !important;font-weight:700 !important;padding:10px 20px !important;border-radius:8px !important; }
+
+  .page-hero { background:var(--navy);padding:160px 5% 100px;position:relative;overflow:hidden; }
+  .page-hero-bg { position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,0.04) 1px,transparent 1px);background-size:60px 60px; }
+  .page-hero-glow { position:absolute;top:-150px;right:-150px;width:600px;height:600px;background:radial-gradient(circle,rgba(201,168,76,0.1) 0%,transparent 65%); }
+  .page-hero-content { position:relative;z-index:2;max-width:760px; }
+  .page-tag { display:inline-block;font-size:12px;font-weight:700;color:var(--gold);letter-spacing:3px;text-transform:uppercase;margin-bottom:16px; }
+  .page-title { font-size:clamp(40px,6vw,72px);font-weight:900;letter-spacing:-2.5px;color:var(--white);line-height:1;margin-bottom:20px; }
+  .page-title span { color:var(--gold); }
+  .page-subtitle { font-size:19px;color:rgba(255,255,255,0.6);line-height:1.65;max-width:540px; }
+
+  .section { padding:100px 5%; }
+  .section-alt { background:var(--offwhite); }
+  .section-tag { display:inline-block;font-size:12px;font-weight:700;color:var(--gold);letter-spacing:3px;text-transform:uppercase;margin-bottom:14px; }
+  .section-title { font-size:clamp(28px,3.5vw,48px);font-weight:800;letter-spacing:-1.5px;color:var(--navy);line-height:1.1;margin-bottom:16px; }
+  .section-desc { font-size:18px;color:var(--text-light);max-width:560px;line-height:1.65; }
+  .section-header { text-align:center;margin-bottom:64px; }
+  .section-header .section-desc { margin:0 auto; }
+
+  .service-block { display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start;max-width:1200px;margin:0 auto 80px;padding-bottom:80px;border-bottom:1px solid var(--gray-light); }
+  .service-block:last-child { border-bottom:none;margin-bottom:0;padding-bottom:0; }
+  .service-block.reverse { direction:rtl; }
+  .service-block.reverse > * { direction:ltr; }
+  .service-info { }
+  .service-icon-big { font-size:52px;margin-bottom:20px; }
+  .service-name { font-size:clamp(24px,3vw,36px);font-weight:800;letter-spacing:-1px;color:var(--navy);margin-bottom:14px; }
+  .service-summary { font-size:16px;color:var(--text-light);line-height:1.75;margin-bottom:28px; }
+  .service-list { list-style:none; }
+  .service-list li {
+    display:flex;gap:12px;align-items:flex-start;
+    padding:10px 0;border-bottom:1px solid var(--gray-light);font-size:15px;color:var(--text);
+  }
+  .service-list li:last-child { border-bottom:none; }
+  .service-list li::before { content:'→';color:var(--gold);font-weight:700;flex-shrink:0;margin-top:1px; }
+
+  .service-aside {
+    background:var(--navy);border-radius:16px;padding:36px 32px;position:relative;overflow:hidden;
+  }
+  .service-aside-bg { position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,0.05) 1px,transparent 1px);background-size:30px 30px; }
+  .service-aside-content { position:relative;z-index:2; }
+  .aside-title { font-size:16px;font-weight:700;color:var(--gold);letter-spacing:1px;text-transform:uppercase;margin-bottom:20px; }
+  .aside-item { display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.06); }
+  .aside-item:last-child { border-bottom:none; }
+  .aside-item-icon { color:var(--gold);font-size:18px;flex-shrink:0; }
+  .aside-item-text { font-size:14px;color:rgba(255,255,255,0.75); }
+
+  .btn-primary { background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--navy);font-size:16px;font-weight:700;padding:16px 36px;border-radius:10px;text-decoration:none;display:inline-block;transition:all 0.25s; }
+  .btn-primary:hover { transform:translateY(-2px);box-shadow:0 12px 32px rgba(201,168,76,0.35); }
+
+  .cta-band { background:linear-gradient(135deg,var(--navy) 0%,var(--navy-light) 100%);padding:80px 5%;text-align:center;position:relative;overflow:hidden; }
+  .cta-band::before { content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,0.05) 1px,transparent 1px);background-size:50px 50px; }
+  .cta-band-content { position:relative;z-index:2; }
+  .cta-band h2 { font-size:clamp(28px,4vw,48px);font-weight:800;color:var(--white);letter-spacing:-1.5px;margin-bottom:16px; }
+  .cta-band p { font-size:18px;color:rgba(255,255,255,0.65);margin-bottom:40px; }
+
+  footer { background:var(--navy);padding:80px 5% 40px;border-top:1px solid rgba(201,168,76,0.12); }
+  .footer-grid { display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;margin-bottom:60px; }
+  .footer-brand-name { font-size:28px;font-weight:900;color:var(--white);letter-spacing:-1px;margin-bottom:14px; }
+  .footer-brand-name span { color:var(--gold); }
+  .footer-tagline { font-size:14px;color:var(--gray);line-height:1.65;margin-bottom:24px; }
+  .footer-contact-item { display:flex;gap:10px;align-items:center;margin-bottom:10px;color:rgba(255,255,255,0.6);font-size:14px; }
+  .footer-contact-item span:first-child { color:var(--gold); }
+  .footer-col-title { font-size:13px;font-weight:700;color:var(--white);letter-spacing:2px;text-transform:uppercase;margin-bottom:20px; }
+  .footer-links { list-style:none; }
+  .footer-links li { margin-bottom:10px; }
+  .footer-links a { color:var(--gray);text-decoration:none;font-size:14px;transition:color 0.2s; }
+  .footer-links a:hover { color:var(--gold-light); }
+  .footer-bottom { border-top:1px solid rgba(255,255,255,0.07);padding-top:32px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px; }
+  .footer-copy { font-size:13px;color:rgba(255,255,255,0.35); }
+  .footer-disclaimer { font-size:12px;color:rgba(255,255,255,0.2);max-width:600px;text-align:right;line-height:1.5; }
+
+  @media (max-width:768px) { .service-block { grid-template-columns:1fr; } .footer-grid { grid-template-columns:1fr 1fr;gap:40px; } .nav-links { display:none; } .service-block.reverse { direction:ltr; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-brand">
+    <div class="nav-logo-icon">ET</div>
+    <span class="nav-brand-name">Exortis<span>Tech</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="services.html" class="active">Services</a></li>
+    <li><a href="faq.html">FAQ</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="contact.html" class="nav-cta">Get Support</a></li>
+  </ul>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-glow"></div>
+  <div class="page-hero-content">
+    <span class="page-tag">What We Offer</span>
+    <h1 class="page-title">Our <span>Services</span></h1>
+    <p class="page-subtitle">Comprehensive technical support and guidance across all major categories — delivered by experienced, friendly specialists.</p>
+  </div>
+</section>
+
+<section class="section">
+
+  <!-- EMAIL -->
+  <div class="service-block" id="email">
+    <div class="service-info">
+      <div class="service-icon-big">✉️</div>
+      <h2 class="service-name">Email Support</h2>
+      <p class="service-summary">Whether you've been locked out of your account, can't send or receive messages, or need help setting up a new inbox, our email specialists are here to guide you through every step clearly and patiently.</p>
+      <ul class="service-list">
+        <li>Email account setup and configuration</li>
+        <li>Email troubleshooting and connectivity issues</li>
+        <li>Email password reset guidance</li>
+        <li>Email recovery assistance</li>
+        <li>Outlook support and configuration</li>
+        <li>Gmail support and account walkthrough</li>
+        <li>Yahoo Mail support</li>
+        <li>Email synchronization issues across devices</li>
+      </ul>
+    </div>
+    <div class="service-aside">
+      <div class="service-aside-bg"></div>
+      <div class="service-aside-content">
+        <div class="aside-title">Supported Platforms</div>
+        <div class="aside-item"><span class="aside-item-icon">📧</span><span class="aside-item-text">Gmail (Google Workspace)</span></div>
+        <div class="aside-item"><span class="aside-item-icon">📬</span><span class="aside-item-text">Microsoft Outlook</span></div>
+        <div class="aside-item"><span class="aside-item-icon">📩</span><span class="aside-item-text">Yahoo Mail</span></div>
+        <div class="aside-item"><span class="aside-item-icon">📮</span><span class="aside-item-text">Apple Mail</span></div>
+        <div class="aside-item"><span class="aside-item-icon">🌐</span><span class="aside-item-text">Other major email providers</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PASSWORD -->
+  <div class="service-block reverse" id="password">
+    <div class="service-info">
+      <div class="service-icon-big">🔐</div>
+      <h2 class="service-name">Password & Account Assistance</h2>
+      <p class="service-summary">Losing access to an important account is stressful. Our specialists provide step-by-step guidance to walk you through the recovery process on any major platform.</p>
+      <ul class="service-list">
+        <li>Password recovery guidance and walkthroughs</li>
+        <li>Account access support for locked accounts</li>
+        <li>Security settings review and assistance</li>
+        <li>Multi-factor authentication (MFA) setup</li>
+        <li>Security question and backup code guidance</li>
+        <li>Account verification process support</li>
+      </ul>
+    </div>
+    <div class="service-aside">
+      <div class="service-aside-bg"></div>
+      <div class="service-aside-content">
+        <div class="aside-title">Why This Matters</div>
+        <div class="aside-item"><span class="aside-item-icon">🛡️</span><span class="aside-item-text">Prevent unauthorized access with proper 2FA setup</span></div>
+        <div class="aside-item"><span class="aside-item-icon">🔑</span><span class="aside-item-text">Regain account access safely and securely</span></div>
+        <div class="aside-item"><span class="aside-item-icon">📱</span><span class="aside-item-text">Support for all major platforms and apps</span></div>
+        <div class="aside-item"><span class="aside-item-icon">⏱️</span><span class="aside-item-text">Fast resolution to minimize downtime</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPUTER -->
+  <div class="service-block" id="computer">
+    <div class="service-info">
+      <div class="service-icon-big">💻</div>
+      <h2 class="service-name">Computer Support</h2>
+      <p class="service-summary">From slow performance to software installation challenges, our computer support specialists can diagnose and guide you through a wide range of PC and Mac issues remotely.</p>
+      <ul class="service-list">
+        <li>PC troubleshooting and diagnostics</li>
+        <li>Printer setup and configuration support</li>
+        <li>Software installation guidance</li>
+        <li>Performance optimization walkthroughs</li>
+        <li>Virus and malware awareness guidance</li>
+        <li>Operating system update assistance</li>
+        <li>Driver installation and update support</li>
+      </ul>
+    </div>
+    <div class="service-aside">
+      <div class="service-aside-bg"></div>
+      <div class="service-aside-content">
+        <div class="aside-title">Platforms Supported</div>
+        <div class="aside-item"><span class="aside-item-icon">🖥️</span><span class="aside-item-text">Windows 10 &amp; Windows 11</span></div>
+        <div class="aside-item"><span class="aside-item-icon">🍎</span><span class="aside-item-text">macOS (all recent versions)</span></div>
+        <div class="aside-item"><span class="aside-item-icon">🖨️</span><span class="aside-item-text">Major printer brands</span></div>
+        <div class="aside-item"><span class="aside-item-icon">📦</span><span class="aside-item-text">Common productivity software</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BANKING -->
+  <div class="service-block reverse" id="banking">
+    <div class="service-info">
+      <div class="service-icon-big">🏦</div>
+      <h2 class="service-name">Online Banking Assistance</h2>
+      <p class="service-summary">Navigating online banking platforms can be confusing. We provide patient guidance to help you access your accounts, set up banking apps, and understand security features.</p>
+      <ul class="service-list">
+        <li>Online banking login support and guidance</li>
+        <li>Banking app setup and navigation walkthrough</li>
+        <li>Password reset guidance for banking portals</li>
+        <li>Security awareness and phishing prevention</li>
+        <li>Two-factor authentication setup guidance</li>
+      </ul>
+      <p style="margin-top:20px;font-size:13px;color:var(--text-light);font-style:italic;">Note: Exortis Tech provides guidance only. We do not access, view, or handle any financial accounts or transactions. Always verify caller identity before sharing sensitive information.</p>
+    </div>
+    <div class="service-aside">
+      <div class="service-aside-bg"></div>
+      <div class="service-aside-content">
+        <div class="aside-title">Our Commitment</div>
+        <div class="aside-item"><span class="aside-item-icon">🔒</span><span class="aside-item-text">We never request account credentials</span></div>
+        <div class="aside-item"><span class="aside-item-icon">📋</span><span class="aside-item-text">Guidance-only, never direct account access</span></div>
+        <div class="aside-item"><span class="aside-item-icon">🎓</span><span class="aside-item-text">Security awareness education included</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SENIOR -->
+  <div class="service-block" id="senior">
+    <div class="service-info">
+      <div class="service-icon-big">👴</div>
+      <h2 class="service-name">Senior Citizen Technology Assistance</h2>
+      <p class="service-summary">We take special pride in making technology accessible for older adults. Our specialists are trained to communicate patiently, clearly, and without jargon — going at exactly the right pace for each individual.</p>
+      <ul class="service-list">
+        <li>Personalized, step-by-step technology guidance</li>
+        <li>Smartphone usage and navigation walkthroughs</li>
+        <li>Tablet setup and app guidance</li>
+        <li>Video calling setup (Zoom, FaceTime, etc.)</li>
+        <li>Online account assistance and setup</li>
+        <li>Email and internet navigation guidance</li>
+        <li>Scam and fraud awareness education</li>
+      </ul>
+    </div>
+    <div class="service-aside">
+      <div class="service-aside-bg"></div>
+      <div class="service-aside-content">
+        <div class="aside-title">Why Seniors Choose Us</div>
+        <div class="aside-item"><span class="aside-item-icon">🗣️</span><span class="aside-item-text">Jargon-free, plain English communication</span></div>
+        <div class="aside-item"><span class="aside-item-icon">⏰</span><span class="aside-item-text">No rush — we go at your pace</span></div>
+        <div class="aside-item"><span class="aside-item-icon">🏠</span><span class="aside-item-text">Remote assistance from your home</span></div>
+        <div class="aside-item"><span class="aside-item-icon">🔄</span><span class="aside-item-text">Patient repeat guidance as needed</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NETWORK -->
+  <div class="service-block reverse" id="network">
+    <div class="service-info">
+      <div class="service-icon-big">📡</div>
+      <h2 class="service-name">Internet & Network Support</h2>
+      <p class="service-summary">Connectivity issues can be some of the most frustrating technology problems to face. Our network specialists guide you through diagnosis and resolution for home and small business internet issues.</p>
+      <ul class="service-list">
+        <li>Wi-Fi troubleshooting and diagnostics</li>
+        <li>Router setup and configuration guidance</li>
+        <li>Internet connectivity assistance</li>
+        <li>Network optimization support</li>
+        <li>Device connectivity troubleshooting</li>
+        <li>ISP interaction guidance</li>
+      </ul>
+    </div>
+    <div class="service-aside">
+      <div class="service-aside-bg"></div>
+      <div class="service-aside-content">
+        <div class="aside-title">Common Issues We Resolve</div>
+        <div class="aside-item"><span class="aside-item-icon">📶</span><span class="aside-item-text">Slow or intermittent Wi-Fi connection</span></div>
+        <div class="aside-item"><span class="aside-item-icon">🔌</span><span class="aside-item-text">Device not connecting to network</span></div>
+        <div class="aside-item"><span class="aside-item-icon">🔁</span><span class="aside-item-text">Router reset and reconfiguration</span></div>
+        <div class="aside-item"><span class="aside-item-icon">📍</span><span class="aside-item-text">Dead zones and signal improvement</span></div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<section class="cta-band">
+  <div class="cta-band-content">
+    <h2>Not Sure Which Service You Need?</h2>
+    <p>Contact us and our team will direct you to the right specialist immediately.</p>
+    <a href="contact.html" class="btn-primary">Talk to Us Today</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name">Exortis<span>Tech</span></div>
+      <p class="footer-tagline">Professional technical support services for individuals and businesses.</p>
+      <div class="footer-contact-item"><span>✉</span><span>support@exortistech.com</span></div>
+      <div class="footer-contact-item"><span>🕐</span><span>Mon – Sun, 8:00 AM – 8:00 PM</span></div>
+    </div>
+    <div>
+      <div class="footer-col-title">Company</div>
+      <ul class="footer-links">
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Our Services</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Services</div>
+      <ul class="footer-links">
+        <li><a href="#email">Email Support</a></li>
+        <li><a href="#password">Password Assistance</a></li>
+        <li><a href="#computer">Computer Support</a></li>
+        <li><a href="#senior">Senior Tech Help</a></li>
+        <li><a href="#network">Network Support</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Legal</div>
+      <ul class="footer-links">
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="terms.html">Terms & Conditions</a></li>
+        <li><a href="terms.html#disclaimer">Disclaimer</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 Exortis Tech. All rights reserved.</div>
+    <div class="footer-disclaimer">Exortis Tech is an independent service provider and is not affiliated with, endorsed by, or sponsored by any third-party brands or manufacturers. All trademarks belong to their respective owners.</div>
+  </div>
+</footer>
+
+</body>
+</html>

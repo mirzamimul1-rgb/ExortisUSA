@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAQ – Exortis Tech</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root { --navy:#0a1628;--navy-mid:#112040;--navy-light:#1a3060;--gold:#c9a84c;--gold-light:#e8c97e;--white:#ffffff;--offwhite:#f7f8fc;--gray:#8a9ab5;--gray-light:#e2e8f0;--text:#1e293b;--text-light:#64748b; }
+  * { margin:0;padding:0;box-sizing:border-box; }
+  body { font-family:'Inter',sans-serif;background:var(--white);color:var(--text);overflow-x:hidden; }
+
+  nav { position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(10,22,40,0.97);backdrop-filter:blur(12px);border-bottom:1px solid rgba(201,168,76,0.2);padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:72px; }
+  .nav-brand { display:flex;align-items:center;gap:12px;text-decoration:none; }
+  .nav-logo-icon { width:40px;height:40px;background:linear-gradient(135deg,var(--gold),var(--gold-light));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;color:var(--navy); }
+  .nav-brand-name { font-size:20px;font-weight:800;color:var(--white); }
+  .nav-brand-name span { color:var(--gold); }
+  .nav-links { display:flex;align-items:center;gap:8px;list-style:none; }
+  .nav-links a { color:rgba(255,255,255,0.75);text-decoration:none;font-size:14px;font-weight:500;padding:8px 14px;border-radius:6px;transition:all 0.2s; }
+  .nav-links a:hover,.nav-links a.active { color:var(--white);background:rgba(201,168,76,0.15); }
+  .nav-cta { background:linear-gradient(135deg,var(--gold),var(--gold-light)) !important;color:var(--navy) !important;font-weight:700 !important;padding:10px 20px !important;border-radius:8px !important; }
+
+  .page-hero { background:var(--navy);padding:160px 5% 100px;position:relative;overflow:hidden; }
+  .page-hero-bg { position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,0.04) 1px,transparent 1px);background-size:60px 60px; }
+  .page-hero-glow { position:absolute;top:-150px;right:-150px;width:600px;height:600px;background:radial-gradient(circle,rgba(201,168,76,0.1) 0%,transparent 65%); }
+  .page-hero-content { position:relative;z-index:2;max-width:760px; }
+  .page-tag { display:inline-block;font-size:12px;font-weight:700;color:var(--gold);letter-spacing:3px;text-transform:uppercase;margin-bottom:16px; }
+  .page-title { font-size:clamp(40px,6vw,72px);font-weight:900;letter-spacing:-2.5px;color:var(--white);line-height:1;margin-bottom:20px; }
+  .page-title span { color:var(--gold); }
+  .page-subtitle { font-size:19px;color:rgba(255,255,255,0.6);line-height:1.65;max-width:540px; }
+
+  .section { padding:100px 5%; }
+  .section-alt { background:var(--offwhite); }
+
+  .faq-layout { display:grid;grid-template-columns:260px 1fr;gap:60px;max-width:1200px;margin:0 auto;align-items:start; }
+  .faq-sidebar { position:sticky;top:100px; }
+  .faq-sidebar-title { font-size:13px;font-weight:700;color:var(--navy);letter-spacing:2px;text-transform:uppercase;margin-bottom:16px; }
+  .faq-nav { list-style:none; }
+  .faq-nav li { margin-bottom:4px; }
+  .faq-nav a { display:block;padding:8px 14px;border-radius:8px;font-size:14px;font-weight:500;color:var(--text-light);text-decoration:none;transition:all 0.2s;border-left:2px solid transparent; }
+  .faq-nav a:hover { color:var(--navy);background:rgba(201,168,76,0.08);border-left-color:var(--gold); }
+
+  .faq-body { }
+  .faq-category { margin-bottom:60px; }
+  .faq-cat-title { font-size:22px;font-weight:800;color:var(--navy);letter-spacing:-0.5px;margin-bottom:24px;padding-bottom:16px;border-bottom:2px solid var(--gold);display:flex;align-items:center;gap:12px; }
+
+  .faq-item { border:1px solid var(--gray-light);border-radius:12px;margin-bottom:12px;overflow:hidden;transition:border-color 0.2s; }
+  .faq-item.open { border-color:rgba(201,168,76,0.35); }
+  .faq-q {
+    display:flex;justify-content:space-between;align-items:center;gap:16px;
+    padding:20px 24px;cursor:pointer;user-select:none;
+    font-size:16px;font-weight:600;color:var(--navy);
+    background:var(--white);transition:background 0.2s;
+  }
+  .faq-item.open .faq-q { background:rgba(201,168,76,0.04); }
+  .faq-q:hover { background:rgba(201,168,76,0.04); }
+  .faq-arrow { font-size:20px;color:var(--gold);flex-shrink:0;transition:transform 0.25s;line-height:1; }
+  .faq-item.open .faq-arrow { transform:rotate(45deg); }
+  .faq-a { display:none;padding:0 24px 24px;font-size:15px;color:var(--text-light);line-height:1.75; }
+  .faq-item.open .faq-a { display:block; }
+
+  .btn-primary { background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--navy);font-size:16px;font-weight:700;padding:16px 36px;border-radius:10px;text-decoration:none;display:inline-block;transition:all 0.25s; }
+  .btn-primary:hover { transform:translateY(-2px);box-shadow:0 12px 32px rgba(201,168,76,0.35); }
+
+  .cta-band { background:linear-gradient(135deg,var(--navy) 0%,var(--navy-light) 100%);padding:80px 5%;text-align:center;position:relative;overflow:hidden; }
+  .cta-band::before { content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,0.05) 1px,transparent 1px);background-size:50px 50px; }
+  .cta-band-content { position:relative;z-index:2; }
+  .cta-band h2 { font-size:clamp(28px,4vw,48px);font-weight:800;color:var(--white);letter-spacing:-1.5px;margin-bottom:16px; }
+  .cta-band p { font-size:18px;color:rgba(255,255,255,0.65);margin-bottom:40px; }
+
+  footer { background:var(--navy);padding:80px 5% 40px;border-top:1px solid rgba(201,168,76,0.12); }
+  .footer-grid { display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;margin-bottom:60px; }
+  .footer-brand-name { font-size:28px;font-weight:900;color:var(--white);letter-spacing:-1px;margin-bottom:14px; }
+  .footer-brand-name span { color:var(--gold); }
+  .footer-tagline { font-size:14px;color:var(--gray);line-height:1.65;margin-bottom:24px; }
+  .footer-contact-item { display:flex;gap:10px;align-items:center;margin-bottom:10px;color:rgba(255,255,255,0.6);font-size:14px; }
+  .footer-contact-item span:first-child { color:var(--gold); }
+  .footer-col-title { font-size:13px;font-weight:700;color:var(--white);letter-spacing:2px;text-transform:uppercase;margin-bottom:20px; }
+  .footer-links { list-style:none; }
+  .footer-links li { margin-bottom:10px; }
+  .footer-links a { color:var(--gray);text-decoration:none;font-size:14px;transition:color 0.2s; }
+  .footer-links a:hover { color:var(--gold-light); }
+  .footer-bottom { border-top:1px solid rgba(255,255,255,0.07);padding-top:32px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px; }
+  .footer-copy { font-size:13px;color:rgba(255,255,255,0.35); }
+  .footer-disclaimer { font-size:12px;color:rgba(255,255,255,0.2);max-width:600px;text-align:right;line-height:1.5; }
+
+  @media (max-width:768px) { .faq-layout { grid-template-columns:1fr; } .faq-sidebar { display:none; } .footer-grid { grid-template-columns:1fr 1fr;gap:40px; } .nav-links { display:none; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-brand">
+    <div class="nav-logo-icon">ET</div>
+    <span class="nav-brand-name">Exortis<span>Tech</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="faq.html" class="active">FAQ</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="contact.html" class="nav-cta">Get Support</a></li>
+  </ul>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-glow"></div>
+  <div class="page-hero-content">
+    <span class="page-tag">Common Questions</span>
+    <h1 class="page-title">Frequently Asked <span>Questions</span></h1>
+    <p class="page-subtitle">Everything you need to know about Exortis Tech and how we can help you.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="faq-layout">
+    <div class="faq-sidebar">
+      <div class="faq-sidebar-title">Jump to Section</div>
+      <ul class="faq-nav">
+        <li><a href="#general">General Questions</a></li>
+        <li><a href="#services-faq">Our Services</a></li>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#pricing-faq">Pricing & Billing</a></li>
+        <li><a href="#privacy-faq">Privacy & Safety</a></li>
+      </ul>
+    </div>
+    <div class="faq-body">
+
+      <div class="faq-category" id="general">
+        <div class="faq-cat-title">💼 General Questions</div>
+
+        <div class="faq-item">
+          <div class="faq-q">What is Exortis Tech?<span class="faq-arrow">+</span></div>
+          <div class="faq-a">Exortis Tech is a professional technical support and guidance service. We help individuals and businesses resolve everyday technology challenges — from email setup and account recovery to computer troubleshooting and internet connectivity — through clear, patient, and expert guidance.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Is Exortis Tech affiliated with any major tech companies?<span class="faq-arrow">+</span></div>
+          <div class="faq-a">No. Exortis Tech is an independent service provider. We are not affiliated with, endorsed by, or sponsored by any third-party brands, software companies, email providers, financial institutions, or technology manufacturers. All trademarks mentioned belong to their respective owners.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">What hours is support available?<span class="faq-arrow">+</span></div>
+          <div class="faq-a">Our support team is available Monday through Sunday, 8:00 AM to 8:00 PM. We are committed to being accessible when you need us most.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Do you offer remote support?<span class="faq-arrow">+</span></div>
+          <div class="faq-a">Yes. The majority of our support is delivered remotely, meaning we guide you through the resolution process over the phone or via remote assistance tools. You do not need to travel or wait for an in-home visit for most issues.</div>
+        </div>
+      </div>
+
+      <div class="faq-category" id="services-faq">
+        <div class="faq-cat-title">🛠️ Our Services</div>
+
+        <div class="faq-item">
+          <div class="faq-q">What types of email accounts do you support?<span class="faq-arrow">+</span></div>
+          <div class="faq-a">We support all major email platforms including Gmail, Microsoft Outlook, Yahoo Mail, Apple Mail, and other common email providers. Our specialists can assist with setup, account recovery, synchronization, and general troubleshooting on any of these platforms.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Can you help with email recovery if I've forgotten my password?<span class="faq-arrow">+</span></div>
+          <div class="faq-a">Yes. We provide step-by-step guidance through the password recovery and account access restoration process for all major email providers. Our specialists walk you through each step clearly so you can regain access as quickly as possible.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Do you help seniors with technology?<span class="faq-arrow">+</span></div>
+          <div class="faq-a">Absolutely. Senior citizen technology assistance is one of our most valued service areas. We specialize in providing patient, jargon-free guidance for older adults navigating smartphones, tablets, video calling platforms, email, and online accounts. We go at your pace, never rushing or using confusing technical language.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Do you offer printer setup assistance?<span class="faq-arrow">+</span></div>
+          <div class="faq-a">Yes. Printer setup and connectivity is a common challenge we address regularly. Whether you need help connecting a printer to your network, installing drivers, or resolving printing errors, our computer support specialists can guide you through the process.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Can you help with Wi-Fi and internet issues?<span class="faq-arrow">+</span></div>
+          <div class="faq-a">Yes. Our internet and network support service covers Wi-Fi troubleshooting, router setup guidance, device connectivity issues, and general network optimization. We help diagnose the cause of connectivity problems and walk you through resolution steps.</div>
+        </div>
+      </div>
+
+      <div class="faq-category" id="how-it-works">
+        <div class="faq-cat-title">⚙️ How It Works</div>
+
+        <div class="faq-item">
+          <div class="faq-q">How do I get started?<span class="faq-arrow">+</span></div>
+          <div class="faq-a">Getting started is simple. You can reach us by emailing support@exortistech.com or by filling out the contact form on our Contact page. One of our specialists will respond promptly and gather the details needed to begin assisting you.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">What happens during a support session?<span class="faq-arrow">+</span></div>
+          <div class="faq-a">Our specialist will first understand the issue you're experiencing, then guide you through the resolution process step by step. We explain each action clearly so you understand what is happening and why. Sessions are conducted at your pace.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">How long does a typical support session take?<span class="faq-arrow">+</span></div>
+          <div class="faq-a">Session length varies depending on the complexity of the issue. Many common issues such as password recovery or email configuration can be resolved in a single session of 30 to 60 minutes. More complex problems may require follow-up.</div>
+        </div>
+      </div>
+
+      <div class="faq-category" id="pricing-faq">
+        <div class="faq-cat-title">💳 Pricing & Billing</div>
+
+        <div class="faq-item">
+          <div class="faq-q">How does pricing work?<span class="faq-arrow">+</span></div>
+          <div class="faq-a">Our pricing varies based on the type and complexity of service required. Please contact us directly for a clear and transparent quote before any work begins. We believe in straightforward pricing with no hidden fees.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Is there a consultation or inquiry fee?<span class="faq-arrow">+</span></div>
+          <div class="faq-a">Initial inquiries and consultations are free of charge. We will discuss your needs, explain how we can help, and provide a clear cost estimate before any support session begins.</div>
+        </div>
+      </div>
+
+      <div class="faq-category" id="privacy-faq">
+        <div class="faq-cat-title">🔒 Privacy & Safety</div>
+
+        <div class="faq-item">
+          <div class="faq-q">Will Exortis Tech ever ask for my passwords?<span class="faq-arrow">+</span></div>
+          <div class="faq-a">No. Exortis Tech specialists will never ask you to share your full passwords. We guide you through the process so you retain full control. If any caller claiming to be from Exortis Tech asks for your password, please end the call and contact us directly.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">How do you handle my personal information?<span class="faq-arrow">+</span></div>
+          <div class="faq-a">We collect only the information necessary to provide our services. We do not sell, share, or distribute your personal information to third parties. Please review our full Privacy Policy for complete details on how we handle your data.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">How can I verify I'm speaking with a legitimate Exortis Tech specialist?<span class="faq-arrow">+</span></div>
+          <div class="faq-a">All Exortis Tech communications originate from our official email address: support@exortistech.com. If you have any doubt about the identity of a person contacting you on behalf of Exortis Tech, please contact us directly through our official website to verify.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="cta-band-content">
+    <h2>Still Have Questions?</h2>
+    <p>Our team is happy to answer any additional questions you may have.</p>
+    <a href="contact.html" class="btn-primary">Contact Us</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name">Exortis<span>Tech</span></div>
+      <p class="footer-tagline">Professional technical support services for individuals and businesses.</p>
+      <div class="footer-contact-item"><span>✉</span><span>support@exortistech.com</span></div>
+      <div class="footer-contact-item"><span>🕐</span><span>Mon – Sun, 8:00 AM – 8:00 PM</span></div>
+    </div>
+    <div>
+      <div class="footer-col-title">Company</div>
+      <ul class="footer-links">
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Our Services</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Services</div>
+      <ul class="footer-links">
+        <li><a href="services.html#email">Email Support</a></li>
+        <li><a href="services.html#password">Password Assistance</a></li>
+        <li><a href="services.html#computer">Computer Support</a></li>
+        <li><a href="services.html#senior">Senior Tech Help</a></li>
+        <li><a href="services.html#network">Network Support</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Legal</div>
+      <ul class="footer-links">
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="terms.html">Terms & Conditions</a></li>
+        <li><a href="terms.html#disclaimer">Disclaimer</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 Exortis Tech. All rights reserved.</div>
+    <div class="footer-disclaimer">Exortis Tech is an independent service provider not affiliated with any third-party brands. All trademarks belong to their respective owners.</div>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.faq-q').forEach(q => {
+    q.addEventListener('click', () => {
+      const item = q.closest('.faq-item');
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+      if (!wasOpen) item.classList.add('open');
+    });
+  });
+</script>
+
+</body>
+</html>
